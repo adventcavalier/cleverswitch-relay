@@ -11,6 +11,7 @@ The main use case is multi-device keyboards such as the Logitech MX series. Pair
 | `hidrelay-gadget.sh` | Creates a USB composite gadget (boot keyboard + 3 button wheel mouse) with configfs and `dwc2` |
 | `hidrelay.py` | Reads every Bluetooth keyboard and mouse through evdev, grabs them, and writes HID reports to `/dev/hidg0` and `/dev/hidg1` |
 | `hidrelay-pair.sh` | Headless Just Works pairing. Pairs, trusts and connects any keyboard or mouse in pairing mode |
+| `early.sh` | Sets up the USB gadget and the serial console login. Needs no network, so it runs first |
 | `firstboot.sh` + `install.sh` | Joins Wi-Fi from `wifi.txt`, installs packages and CleverSwitch, enables the services. Retries every minute until it succeeds |
 
 ## Make the SD card
@@ -38,6 +39,24 @@ The main use case is multi-device keyboards such as the Logitech MX series. Pair
 | Pair more devices (10 min window) | `sudo hidrelay-pair 10` |
 | Relay log | `journalctl -u hidrelay -f` |
 | Rerun install | `sudo bash /boot/firmware/hidrelay/install.sh` |
+
+## Debugging without a screen
+
+**1. Simulate the relay on your computer.** Needs Docker (Docker Desktop on a Mac works). It creates a virtual Bluetooth keyboard and mouse, runs the real `hidrelay.py` against them, and checks every report that would go to the console.
+
+```bash
+sim/run.sh        # end-to-end checks: keys, modifiers, rollover, mouse, disconnect and reconnect
+sim/run.sh live   # type lines and see the decoded reports the console would receive
+```
+
+**2. Bench test on a laptop.** Create an empty file `hidrelay/serial-console` on the boot partition, then plug the Pi into a laptop instead of the console. It shows up as a keyboard, a mouse and a serial port with a logged-in shell on it. That works even if Wi-Fi never connects.
+
+| Laptop | Open the console |
+|---|---|
+| macOS | `screen /dev/tty.usbmodem* 115200` |
+| Linux / ChromeOS | `screen /dev/ttyACM0 115200` |
+
+Pair the keyboard and mouse to the Pi, and typing should appear on the laptop. Once that works, move the Pi to the console. If the console ignores it, delete `serial-console` and reboot.
 
 ## Limits
 

@@ -44,10 +44,25 @@ echo 4 > functions/hid.usb1/report_length
 printf '%b' '\x05\x01\x09\x02\xa1\x01\x09\x01\xa1\x00\x05\x09\x19\x01\x29\x05\x15\x00\x25\x01\x95\x05\x75\x01\x81\x02\x95\x01\x75\x03\x81\x01\x05\x01\x09\x30\x09\x31\x09\x38\x15\x81\x25\x7f\x75\x08\x95\x03\x81\x06\xc0\xc0' \
   > functions/hid.usb1/report_desc
 
+# Optional serial console (/dev/ttyGS0 on the Pi). Plug the Pi into a laptop instead of the
+# console and it shows up as a serial port with a login on it, which is the only way in when
+# Wi-Fi never comes up. Off unless the boot partition has hidrelay/serial-console, because a
+# console may not expect a serial interface next to the keyboard and mouse.
+SERIAL=0
+[ -e /boot/firmware/hidrelay/serial-console ] && SERIAL=1
+if [ "$SERIAL" = 1 ]; then
+  mkdir -p functions/acm.usb0
+  # Composite with CDC ACM needs the interface association class so macOS and Windows bind it.
+  echo 0xEF > bDeviceClass
+  echo 0x02 > bDeviceSubClass
+  echo 0x01 > bDeviceProtocol
+fi
+
 mkdir -p configs/c.1/strings/0x409
 echo "Keyboard and Mouse" > configs/c.1/strings/0x409/configuration
 echo 250 > configs/c.1/MaxPower
 ln -s functions/hid.usb0 configs/c.1/
 ln -s functions/hid.usb1 configs/c.1/
+[ "$SERIAL" = 1 ] && ln -s functions/acm.usb0 configs/c.1/
 
 ls /sys/class/udc | head -1 > UDC

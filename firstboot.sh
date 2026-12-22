@@ -3,6 +3,7 @@
 DIR=/boot/firmware/hidrelay
 W="$DIR/wifi.txt"
 COUNTRY="$(sed -n 3p "$W" 2>/dev/null | tr -d "\r")"
+bash "$DIR/early.sh" || true
 raspi-config nonint do_wifi_country "${COUNTRY:-US}" 2>/dev/null || true
 rfkill unblock wifi 2>/dev/null || true
 if [ -f "$W" ]; then

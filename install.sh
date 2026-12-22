@@ -10,7 +10,7 @@ apt-get update
 apt-get install -y --no-install-recommends bluez python3-evdev python3-venv python3-dev \
   git libhidapi-hidraw0 build-essential
 
-install -m 0755 "$SRC/hidrelay-gadget.sh" /usr/local/bin/hidrelay-gadget
+bash "$SRC/early.sh"
 install -m 0755 "$SRC/hidrelay.py" /usr/local/bin/hidrelay.py
 install -m 0755 "$SRC/hidrelay-pair.sh" /usr/local/bin/hidrelay-pair
 install -m 0644 "$SRC"/systemd/*.service /etc/systemd/system/

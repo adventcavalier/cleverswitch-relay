@@ -1,6 +1,8 @@
 [Unit]
 Description=USB keyboard and mouse gadget for the host
 After=sys-kernel-config.mount
+# Reads hidrelay/serial-console from the boot partition, so it must be mounted first.
+RequiresMountsFor=/boot/firmware
 DefaultDependencies=no
 Before=hidrelay.service
 

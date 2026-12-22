@@ -11,13 +11,17 @@ import asyncio
 import errno
 import logging
 import os
+import re
 
 import evdev
 from evdev import ecodes as e
 
-KEYBOARD_GADGET = "/dev/hidg0"
-MOUSE_GADGET = "/dev/hidg1"
-RESCAN_SECONDS = 2
+# Overridable so sim/ can point the relay at pipes instead of real gadget nodes,
+# and at its own virtual devices instead of every keyboard on the machine.
+KEYBOARD_GADGET = os.environ.get("HIDRELAY_KEYBOARD", "/dev/hidg0")
+MOUSE_GADGET = os.environ.get("HIDRELAY_MOUSE", "/dev/hidg1")
+DEVICE_MATCH = os.environ.get("HIDRELAY_MATCH", "")
+RESCAN_SECONDS = float(os.environ.get("HIDRELAY_RESCAN", "2"))
 
 MODIFIER_BITS = {
     e.KEY_LEFTCTRL: 0x01, e.KEY_LEFTSHIFT: 0x02, e.KEY_LEFTALT: 0x04, e.KEY_LEFTMETA: 0x08,
@@ -171,6 +175,8 @@ class Relay:
 
     @staticmethod
     def wanted(dev):
+        if DEVICE_MATCH and not re.search(DEVICE_MATCH, dev.name):
+            return False
         caps = dev.capabilities()
         keys = caps.get(e.EV_KEY, [])
         rels = caps.get(e.EV_REL, [])
