@@ -4,8 +4,6 @@ A [CleverSwitch](https://github.com/MikalaiBarysevich/CleverSwitch) companion: t
 
 The main use case is multi-device keyboards such as the Logitech MX series. Pair one Easy-Switch channel with the Pi, and the console (or any USB-only device) becomes one more device you can switch to. [CleverSwitch](https://github.com/MikalaiBarysevich/CleverSwitch) runs on the Pi so the keyboard and mouse switch together.
 
-> Status: untested on real hardware. Reports welcome.
-
 ## How it works
 
 | Part | Does |
