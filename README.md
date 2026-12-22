@@ -1,6 +1,6 @@
-# bt-hid-relay
+# cleverswitch-relay
 
-Turn a Raspberry Pi Zero 2 W into a USB receiver for Bluetooth keyboards and mice. The Pi pairs with your keyboard and mouse over Bluetooth and shows up on its USB port as a plain USB keyboard and mouse. Any USB host that accepts a wired keyboard and mouse can use it, for example a PS4, a PS5, a TV, a KVM or a locked-down PC.
+A [CleverSwitch](https://github.com/MikalaiBarysevich/CleverSwitch) companion: turn a Raspberry Pi Zero 2 W into a USB receiver for Bluetooth keyboards and mice. The Pi pairs with your keyboard and mouse over Bluetooth and shows up on its USB port as a plain USB keyboard and mouse. Any USB host that accepts a wired keyboard and mouse can use it, for example a PS4, a PS5, a TV, a KVM or a locked-down PC.
 
 The main use case is multi-device keyboards such as the Logitech MX series. Pair one Easy-Switch channel with the Pi, and the console (or any USB-only device) becomes one more device you can switch to. [CleverSwitch](https://github.com/MikalaiBarysevich/CleverSwitch) runs on the Pi so the keyboard and mouse switch together.
 
