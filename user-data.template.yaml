@@ -1,0 +1,21 @@
+#cloud-config
+# hidrelay first boot: user, SSH, then the relay installer from this partition.
+hostname: hidrelay
+manage_etc_hosts: true
+
+users:
+- name: relay
+  groups: [sudo, input, bluetooth]
+  shell: /bin/bash
+  sudo: ALL=(ALL) NOPASSWD:ALL
+  lock_passwd: true
+  ssh_authorized_keys:
+  - ssh-ed25519 AAAA...REPLACE_WITH_YOUR_PUBLIC_KEY you@example
+
+ssh_pwauth: false
+
+runcmd:
+- [systemctl, enable, --now, ssh]
+- [install, -m, "0644", /boot/firmware/hidrelay/systemd/hidrelay-install.service, /etc/systemd/system/]
+- [systemctl, daemon-reload]
+- [systemctl, enable, --now, --no-block, hidrelay-install.service]

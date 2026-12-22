@@ -1,0 +1,13 @@
+[Unit]
+Description=USB keyboard and mouse gadget for the host
+After=sys-kernel-config.mount
+DefaultDependencies=no
+Before=hidrelay.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/hidrelay-gadget
+
+[Install]
+WantedBy=multi-user.target

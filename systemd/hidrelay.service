@@ -1,0 +1,12 @@
+[Unit]
+Description=Relay Bluetooth keyboard and mouse to the host
+After=hidrelay-gadget.service bluetooth.service
+Requires=hidrelay-gadget.service
+
+[Service]
+ExecStart=/usr/bin/python3 /usr/local/bin/hidrelay.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

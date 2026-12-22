@@ -1,0 +1,12 @@
+[Unit]
+Description=CleverSwitch Logitech host switch sync
+After=bluetooth.service
+
+[Service]
+Environment=HOME=/root
+ExecStart=/opt/cleverswitch/bin/cleverswitch
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,12 @@
+[Unit]
+Description=Pair Bluetooth keyboard and mouse at boot if none are paired
+After=bluetooth.service
+Wants=bluetooth.service
+
+[Service]
+Type=oneshot
+Environment=HIDRELAY_BOOT=1
+ExecStart=/usr/local/bin/hidrelay-pair 10
+
+[Install]
+WantedBy=multi-user.target

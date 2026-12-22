@@ -1,0 +1,16 @@
+[Unit]
+Description=hidrelay first-boot install (retries until it succeeds)
+After=network-online.target NetworkManager.service
+Wants=network-online.target
+ConditionPathExists=!/var/lib/hidrelay-installed
+
+[Service]
+Type=simple
+ExecStart=/bin/bash /boot/firmware/hidrelay/firstboot.sh
+Restart=on-failure
+RestartSec=60
+StandardOutput=append:/var/log/hidrelay-install.log
+StandardError=inherit
+
+[Install]
+WantedBy=multi-user.target
