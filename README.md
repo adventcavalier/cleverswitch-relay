@@ -13,8 +13,25 @@ The main use case is multi-device keyboards such as the Logitech MX series. Pair
 | `hidrelay-pair.sh` | Headless Just Works pairing. Pairs, trusts and connects any keyboard or mouse in pairing mode |
 | `early.sh` | Sets up the USB gadget and the serial console login. Needs no network, so it runs first |
 | `firstboot.sh` + `install.sh` | Joins Wi-Fi from `wifi.txt`, installs packages and CleverSwitch, enables the services. Retries every minute until it succeeds |
+| `wifi.sh` | Joins the Wi-Fi network in `wifi.txt`, at first boot and on every boot after |
+| `image/build.sh` | Runs `install.sh` inside a stock Raspberry Pi OS Lite image on GitHub Actions to make the release image |
 
-## Make the SD card
+## Make the SD card: ready-made image
+
+Everything is preinstalled, so the Pi needs no internet and is ready in about two minutes.
+
+1. Download `cleverswitch-relay-*.img.xz` from [Releases](https://github.com/adventcavalier/cleverswitch-relay/releases).
+2. Flash it with Raspberry Pi Imager (Choose OS, then Use custom). Do not customize it in Imager.
+3. Optional, on the boot partition (`bootfs`):
+   - to log in over SSH, uncomment the two `ssh_authorized_keys` lines in `user-data` and paste your public key
+   - to join Wi-Fi (only needed for SSH), copy `hidrelay/wifi.txt.example` to `hidrelay/wifi.txt` and fill in SSID, password and country code
+   - to bench test on a laptop, create an empty file `hidrelay/serial-console` (see below)
+
+Then go to [First boot](#first-boot) and skip the wait.
+
+## Make the SD card: from the stock image
+
+Installs everything on first boot, so it needs Wi-Fi and takes about 15 minutes.
 
 1. Flash Raspberry Pi OS Lite 32-bit (Trixie or later) with Raspberry Pi Imager. Do not customize it in Imager.
 2. On the boot partition (`bootfs`):
@@ -27,7 +44,7 @@ The main use case is multi-device keyboards such as the Logitech MX series. Pair
 ## First boot
 
 1. Plug the host into the Pi port marked **USB** (not PWR). The host powers the Pi.
-2. Wait about 15 minutes for the first boot install.
+2. Wait about 15 minutes for the first boot install (about 2 with the ready-made image).
 3. Put the keyboard and mouse in pairing mode on whichever channel you want for this host. On Logitech, hold an Easy-Switch button for 3 seconds. The Pi pairs automatically for 10 minutes after each boot while fewer than 2 devices are paired.
 
 ## Operate
