@@ -1,0 +1,13 @@
+[Unit]
+Description=hidrelay: join Wi-Fi from wifi.txt on the boot partition
+After=NetworkManager.service
+Wants=NetworkManager.service
+RequiresMountsFor=/boot/firmware
+ConditionPathExists=/boot/firmware/hidrelay/wifi.txt
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /boot/firmware/hidrelay/wifi.sh
+
+[Install]
+WantedBy=multi-user.target

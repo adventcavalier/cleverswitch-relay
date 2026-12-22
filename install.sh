@@ -1,5 +1,6 @@
 #!/bin/bash
-# First-boot installer, run by cloud-init from the boot partition.
+# Installer. Runs on first boot from the boot partition, or inside the image build
+# (image/build.sh), where it only installs and enables.
 # Safe to rerun: sudo bash /boot/firmware/hidrelay/install.sh
 set -euxo pipefail
 SRC="$(cd "$(dirname "$0")" && pwd)"
@@ -29,7 +30,12 @@ fi
 
 systemctl daemon-reload
 systemctl disable hidrelay-install.service 2>/dev/null || true
-systemctl enable hidrelay-gadget.service hidrelay.service hidrelay-pair.service cleverswitch.service
+systemctl enable hidrelay-gadget.service hidrelay.service hidrelay-pair.service cleverswitch.service \
+  hidrelay-wifi.service
+
+# Building an image: nothing to start.
+if systemd-detect-virt --chroot; then touch /var/lib/hidrelay-installed; exit 0; fi
+
 systemctl restart bluetooth
 systemctl start hidrelay-gadget.service hidrelay.service cleverswitch.service
 systemctl start --no-block hidrelay-pair.service
