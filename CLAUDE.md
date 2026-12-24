@@ -8,6 +8,8 @@ The README is the user guide. This file is for working on the repo.
 | Path | Role |
 |---|---|
 | `hidrelay.py` | The relay: evdev in, HID reports out to `/dev/hidg0` (keyboard, 8 bytes) and `/dev/hidg1` (mouse, 4 bytes) |
+| `hidrelay.py` paste | Ctrl+V types the output of `HIDRELAY_PASTE_CMD` (default `hidrelay-unic history show`). Off when `/usr/local/bin/unic` is missing |
+| `hidrelay-unic.sh`, `systemd/unic.service` | Unic CLI on its own profile in `/var/lib/unic`. Pinned with `UNIC_VERSION` and `UNIC_SHA256` in `install.sh` (linux-arm64 only) |
 | `hidrelay-gadget.sh` | configfs USB gadget. Adds a serial console (`acm.usb0`) when `hidrelay/serial-console` exists on the boot partition |
 | `early.sh`, `wifi.sh`, `firstboot.sh`, `install.sh` | Boot-partition installers. `early.sh` needs no network and must stay that way |
 | `systemd/` | Units. `hidrelay-install.service` retries until `/var/lib/hidrelay-installed` exists |

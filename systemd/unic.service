@@ -1,0 +1,15 @@
+[Unit]
+Description=Unic clipboard sync, the text that Ctrl+V types into the host
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Environment=HOME=/var/lib/unic
+StateDirectory=unic
+ExecStartPre=/bin/sh -c '[ -f /var/lib/unic/.config/unic/config.toml ] || /usr/local/bin/unic init --name cleverswitch-relay'
+ExecStart=/usr/local/bin/unic daemon start --foreground
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

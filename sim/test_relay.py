@@ -93,7 +93,8 @@ def main():
     kbd, mou = make_keyboard(), make_mouse()
 
     env = dict(os.environ, HIDRELAY_KEYBOARD=keyboard_path(tmp, 0), HIDRELAY_MOUSE=keyboard_path(tmp, 1),
-               HIDRELAY_MATCH=r"\(sim\)$", HIDRELAY_RESCAN="0.3")
+               HIDRELAY_MATCH=r"\(sim\)$", HIDRELAY_RESCAN="0.3",
+               HIDRELAY_PASTE_CMD="printf 'Hi! a@b\\n\\nzz \\303\\251\\342\\200\\246\\n'")  # "...zz é…" plus a newline
     relay = subprocess.Popen([sys.executable, "-u", RELAY], env=env)
     try:
         time.sleep(1.5)  # first scan finds and grabs both devices
@@ -107,6 +108,15 @@ def main():
         tap(kbd, e.KEY_LEFTCTRL, e.KEY_LEFTALT, e.KEY_DELETE)
         check("ctrl+alt+delete", keyboard.reports(),
               [kb(0x01), kb(0x05), kb(0x05, 0x4C), kb(0x05), kb(0x01), kb()])
+
+        tap(kbd, e.KEY_LEFTCTRL, e.KEY_V)
+        time.sleep(0.6)
+        S = 0x02
+        typed = [kb(S, 0x0B), kb(0, 0x0C), kb(S, 0x1E), kb(0, 0x2C), kb(0, 0x04), kb(S, 0x1F), kb(0, 0x05),
+                 kb(0, 0x28), kb(), kb(0, 0x28), kb(0, 0x1D), kb(), kb(0, 0x1D), kb(0, 0x2C), kb(0, 0x08),
+                 kb(0, 0x37), kb(), kb(0, 0x37), kb(), kb(0, 0x37)]
+        check("ctrl+v types the synced clipboard instead of sending ctrl+v", keyboard.reports(),
+              [kb(0x01), kb()] + typed + [kb(), kb()])
 
         for c in (e.KEY_A, e.KEY_B, e.KEY_C, e.KEY_D, e.KEY_E, e.KEY_F, e.KEY_G):
             kbd.write(e.EV_KEY, c, 1)
